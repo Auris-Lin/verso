@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERSO — Auris Silauris</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Fira Code"', '"SF Mono"', 'monospace'],
+          },
+          colors: {
+            ocean: {
+              bg: '#090e11',
+              surface: '#0f171c',
+              elevated: '#131e24',
+              border: '#1c2b33',
+              borderHover: '#2b424e',
+              cyan: '#22d3ee',
+              cyanDim: '#0891b2',
+              text: '#e2e8f0',
+              muted: '#7f939e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Terminal Atmosphere */
+    html {
+      scroll-behavior: smooth;
+      background-color: #090e11;
+      color: #e2e8f0;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.045) 0%, transparent 55%);
+      min-height: 100vh;
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c2b33;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b424e;
+    }
+
+    /* Hide scrollbar for mobile horizontal nav while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glowing Cyan Status Dot */
+    .cyan-pulse {
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.75), 0 0 20px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Axiom Highlight Card Glow */
+    .axiom-card {
+      background: linear-gradient(145deg, rgba(16, 33, 41, 0.92) 0%, rgba(11, 22, 28, 0.96) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.06), inset 0 1px 0 rgba(34, 211, 238, 0.12);
+    }
+
+    /* Structured Sub-Section Cards generated from H2 (##) */
+    .sec-card {
+      background-color: #0c1317;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      border-radius: 0.65rem;
+      padding: 1.25rem 1.35rem;
+      margin-top: 1.15rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .sec-card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Markdown Body Typography inside Sections */
+    .md-prose p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.76;
+      margin-bottom: 0.95rem;
+    }
+
+    .md-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .md-prose h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-top: 1.35rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .md-prose h3::before {
+      content: "▸";
+      font-family: 'JetBrains Mono', monospace;
+      color: #22d3ee;
+      font-size: 0.85rem;
+    }
+
+    .md-prose strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .md-prose blockquote {
+      border-left: 2px solid #22d3ee;
+      background: rgba(34, 211, 238, 0.045);
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 0.375rem 0.375rem 0;
+      font-family: 'JetBrains Mono', Inter, sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #bae6fd;
+    }
+
+    .md-prose ul {
+      list-style: none;
+      padding-left: 0.15rem;
+      margin: 0.85rem 0;
+    }
+
+    .md-prose ul li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.74;
+    }
+
+    .md-prose ul li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      font-family: 'JetBrains Mono', monospace;
+      color: #22d3ee;
+      font-size: 0.8rem;
+    }
+
+    .md-prose ol {
+      list-style: decimal;
+      padding-left: 1.35rem;
+      margin: 0.85rem 0;
+    }
+
+    .md-prose ol li {
+      margin-bottom: 0.6rem;
+      padding-left: 0.25rem;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.74;
+    }
+
+    .md-prose ol li::marker {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22d3ee;
+      font-size: 0.82rem;
+    }
+
+    /* Responsive Tables inside Markdown */
+    .md-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.1rem 0;
+      border: 1px solid #1c2b33;
+      border-radius: 0.5rem;
+    }
+
+    .md-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    .md-prose th {
+      background: #090e11;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', Inter, sans-serif;
+      font-weight: 500;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #1c2b33;
+      white-space: nowrap;
+    }
+
+    .md-prose td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #142026;
+      color: #cbd5e1;
+      line-height: 1.62;
+      vertical-align: top;
+    }
+
+    .md-prose tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body class="bg-ocean-bg text-ocean-text font-sans antialiased selection:bg-ocean-cyan/20 selection:text-ocean-cyan">
+
+  <!-- Top Reading Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] bg-ocean-border/60 z-50">
+    <div id="reading-progress" class="h-full bg-ocean-cyan transition-all duration-100" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Terminal Header & Axis Navigation -->
+  <header class="sticky top-0 z-40 bg-ocean-bg/90 backdrop-blur-md border-b border-ocean-border">
+    <div class="max-w-[780px] mx-auto px-4 sm:px-6 pt-4 pb-3">
+      <!-- Brand Identity Row -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-ocean-cyan cyan-pulse"></span>
+            <h1 class="font-mono text-lg sm:text-xl font-bold tracking-[0.18em] text-slate-100">
+              VERSO
+            </h1>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-ocean-surface border border-ocean-border text-ocean-muted tracking-wider">
+              ARCHIVE
+            </span>
+          </div>
+          <p class="font-mono text-xs text-ocean-muted mt-1 tracking-wide">
+            Auris Silauris · Systems, Incentives &amp; AI
+          </p>
+        </div>
+
+        <!-- Compact Search & Language Switcher Controls -->
+        <div class="flex items-center gap-2">
+          <div id="search-box" class="relative hidden sm:block w-52 transition-all">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-ocean-cyan/70">/</span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search slices..."
+              class="w-full bg-ocean-surface border border-ocean-border rounded-md pl-6 pr-6 py-1 font-mono text-xs text-slate-200 placeholder-ocean-muted focus:outline-none focus:border-ocean-cyan transition-colors"
+            />
+            <button
+              id="clear-search"
+              type="button"
+              title="Clear search"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs text-ocean-muted hover:text-slate-200"
+            >
+              ×
+            </button>
+          </div>
+          <button
+            id="mobile-search-toggle"
+            type="button"
+            aria-label="Toggle search"
+            class="sm:hidden p-2 rounded-md bg-ocean-surface border border-ocean-border text-ocean-muted hover:text-ocean-cyan transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+          <a
+            href="index.html"
+            class="lang-switch px-2.5 py-1.5 sm:py-1 rounded-md bg-ocean-surface border border-ocean-border font-mono text-xs text-ocean-muted hover:text-ocean-cyan hover:border-ocean-cyan/60 transition-colors"
+            title="切换至中文版"
+          >
+            中文
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Expandable Search Input -->
+      <div id="mobile-search-bar" class="hidden sm:hidden mt-2.5 relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-ocean-cyan/70">/</span>
+        <input
+          id="mobile-search-input"
+          type="text"
+          placeholder="Search slices, axioms, or keywords..."
+          class="w-full bg-ocean-surface border border-ocean-border rounded-md pl-7 pr-8 py-1.5 font-mono text-xs text-slate-200 placeholder-ocean-muted focus:outline-none focus:border-ocean-cyan"
+        />
+      </div>
+
+      <!-- Horizontal Axis Filter Tabs -->
+      <nav aria-label="Primary dimensions" class="mt-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+        <div id="axis-tabs" class="flex items-center gap-2 whitespace-nowrap font-mono text-xs pb-0.5">
+          <!-- Dynamically populated from AXES -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Centered Single-Column Archive Feed -->
+  <main class="max-w-[780px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Status Bar (Left view indicator only, zero counter clutter) -->
+    <div class="flex items-center font-mono text-[11px] text-ocean-muted mb-5 px-0.5">
+      <span id="current-axis-label">VIEW // 00 // ALL</span>
+    </div>
+
+    <!-- Slices Container -->
+    <div id="slices-feed" class="space-y-8">
+      <!-- Dynamically populated from SLICES -->
+    </div>
+
+    <!-- Minimalist Terminal Footer (Zero Comments, Zero Tracking) -->
+    <footer class="mt-14 pt-6 border-t border-ocean-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-ocean-muted">
+      <div>
+        VERSO // Auris Silauris · Static Terminal Archive
+      </div>
+      <div>
+        EOF
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       RENDERING ENGINE & UI CONTROLLER (DO NOT NEED TO EDIT WHEN ADDING SLICES)
+       ========================================================================= -->
+  <script>
+    /**
+     * Escapes raw HTML entities to prevent accidental tag breakage in prose.
+     */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Formats inline Markdown syntax (**bold** and `code`).
+     */
+    function formatInline(str) {
+      return escapeHtml(str)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`(.+?)`/g, '<code class="font-mono text-[12px] px-1.5 py-0.5 rounded bg-ocean-bg border border-ocean-border text-ocean-cyan">$1</code>');
+    }
+
+    /**
+     * Parses Markdown body into structured sub-section cards (split by `## `)
+     * so each major argument renders as a distinct, scannable terminal block.
+     */
+    function renderStructuredMarkdown(mdText) {
+      const lines = mdText.trim().split('\n');
+      const sections = [];
+      let currentSection = { tag: null, title: null, rawLines: [] };
+
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (trimmed.startsWith('## ')) {
+          if (currentSection.title || currentSection.rawLines.some(l => l.trim() !== '')) {
+            sections.push(currentSection);
+          }
+          const headingText = trimmed.replace(/^##\s+/, '');
+          const matchPrefix = headingText.match(/^(\d{2})\s*\/\/\s*(.+)$/);
+          if (matchPrefix) {
+            currentSection = { tag: matchPrefix[1], title: matchPrefix[2], rawLines: [] };
+          } else {
+            const autoNum = String(sections.length + 1).padStart(2, '0');
+            currentSection = { tag: autoNum, title: headingText, rawLines: [] };
+          }
+        } else {
+          currentSection.rawLines.push(rawLine);
+        }
+      }
+
+      if (currentSection.title || currentSection.rawLines.some(l => l.trim() !== '')) {
+        sections.push(currentSection);
+      }
+
+      return sections.map((sec, idx) => {
+        const bodyHtml = parseBlockLines(sec.rawLines);
+        if (!sec.title) {
+          return `<div class="md-prose mb-4">${bodyHtml}</div>`;
+        }
+        const badgeNum = sec.tag || String(idx + 1).padStart(2, '0');
+        return `
+          <section class="sec-card">
+            <div class="flex items-center justify-between font-mono text-[11px] text-ocean-cyan/80 mb-1.5">
+              <span>SECTION ${badgeNum}</span>
+              <span class="text-ocean-muted">${badgeNum}</span>
+            </div>
+            <h3 class="text-base sm:text-[17px] font-semibold text-slate-100 leading-snug mb-3">
+              ${formatInline(sec.title)}
+            </h3>
+            <div class="md-prose">
+              ${bodyHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Parses paragraphs, ### subheadings, blockquotes, lists, and tables inside a section.
+     */
+    function parseBlockLines(lines) {
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+      let inTable = false;
+      let tableRows = [];
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      const flushTable = () => {
+        if (!inTable || tableRows.length === 0) return;
+        let tHtml = '<div class="md-table-wrap"><table>';
+        tableRows.forEach((row, rIdx) => {
+          if (rIdx === 1 && /^[\s|:-]+$/.test(row)) return;
+          const cells = row.split('|').slice(1, -1).map(c => c.trim());
+          const cellTag = rIdx === 0 ? 'th' : 'td';
+          tHtml += '<tr>' + cells.map(c => `<${cellTag}>${formatInline(c)}</${cellTag}>`).join('') + '</tr>';
+        });
+        tHtml += '</table></div>';
+        html += tHtml;
+        inTable = false;
+        tableRows = [];
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          flushTable();
+          continue;
+        }
+
+        // Markdown Table
+        if (line.startsWith('|') && line.endsWith('|')) {
+          closeLists();
+          inTable = true;
+          tableRows.push(line);
+          continue;
+        } else if (inTable) {
+          flushTable();
+        }
+
+        // Subheading H3
+        if (line.startsWith('### ')) {
+          closeLists();
+          html += `<h3>${formatInline(line.replace(/^###\s+/, ''))}</h3>`;
+          continue;
+        }
+
+        // Blockquote
+        if (line.startsWith('> ')) {
+          closeLists();
+          html += `<blockquote>${formatInline(line.replace(/^>\s+/, ''))}</blockquote>`;
+          continue;
+        }
+
+        // Unordered List
+        if (line.startsWith('- ')) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${formatInline(line.replace(/^-\s+/, ''))}</li>`;
+          continue;
+        }
+
+        // Ordered List
+        if (/^\d+\.\s+/.test(line)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${formatInline(line.replace(/^\d+\.\s+/, ''))}</li>`;
+          continue;
+        }
+
+        // Paragraph
+        closeLists();
+        html += `<p>${formatInline(line)}</p>`;
+      }
+
+      closeLists();
+      flushTable();
+      return html;
+    }
+
+    // Application State
+    let activeAxis = '00';
+    let searchQuery = '';
+    const expandedState = {};
+
+    function initVerso() {
+      if (SLICES.length > 0) {
+        expandedState[SLICES[0].sliceCode] = true;
+      }
+      renderAxisTabs();
+      renderFeed();
+      bindEvents();
+    }
+
+    function getAxisLabel(axisId) {
+      const found = AXES.find(a => a.id === axisId);
+      return found ? `${found.id} // ${found.name}` : axisId;
+    }
+
+    function renderAxisTabs() {
+      const navEl = document.getElementById('axis-tabs');
+      const allTabs = [{ id: '00', name: 'ALL' }, ...AXES];
+
+      navEl.innerHTML = allTabs.map(tab => {
+        const isActive = tab.id === activeAxis;
+        return `
+          <button
+            type="button"
+            data-axis="${tab.id}"
+            class="axis-btn px-3 py-1.5 rounded-md border transition-all ${
+              isActive
+                ? 'bg-ocean-cyan/12 border-ocean-cyan/60 text-ocean-cyan font-semibold shadow-[0_0_12px_rgba(34,211,238,0.12)]'
+                : 'bg-ocean-surface/60 border-ocean-border text-ocean-muted hover:text-slate-200 hover:border-ocean-borderHover'
+            }"
+          >
+            ${tab.id} // ${tab.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFeed() {
+      const feedEl = document.getElementById('slices-feed');
+      const q = searchQuery.toLowerCase();
+
+      const filtered = SLICES.filter(slice => {
+        const matchAxis = activeAxis === '00' || slice.axisId === activeAxis;
+        const matchQuery = !q ||
+          slice.sliceCode.toLowerCase().includes(q) ||
+          slice.title.toLowerCase().includes(q) ||
+          slice.subtitle.toLowerCase().includes(q) ||
+          slice.axiom.toLowerCase().includes(q) ||
+          slice.content.toLowerCase().includes(q);
+        return matchAxis && matchQuery;
+      });
+
+      const axisName = activeAxis === '00' ? '00 // ALL' : getAxisLabel(activeAxis);
+      document.getElementById('current-axis-label').textContent = `VIEW // ${axisName}`;
+
+      if (filtered.length === 0) {
+        feedEl.innerHTML = `
+          <div class="p-8 rounded-xl bg-ocean-surface border border-ocean-border text-center font-mono text-xs text-ocean-muted">
+            NO MATCHING SPECIMENS FOUND // ADJUST FILTER OR QUERY
+          </div>
+        `;
+        return;
+      }
+
+      feedEl.innerHTML = filtered.map(slice => {
+        const isExpanded = activeAxis !== '00' || Boolean(q) || Boolean(expandedState[slice.sliceCode]);
+        const axisFullLabel = getAxisLabel(slice.axisId);
+
+        return `
+          <article id="${slice.sliceCode.replace(/\s+/g, '-')}" class="bg-ocean-surface border border-ocean-border rounded-xl p-5 sm:p-7 shadow-xl transition-colors">
+            <!-- Top Specimen Metadata Row (No date metadata) -->
+            <div class="flex flex-wrap items-center gap-2.5 font-mono text-[11px] mb-3.5">
+              <span class="px-2.5 py-0.5 rounded bg-ocean-cyan/15 border border-ocean-cyan/40 text-ocean-cyan font-semibold tracking-wide">
+                ${escapeHtml(slice.sliceCode)}
+              </span>
+              <span class="text-ocean-muted tracking-wide">
+                ${escapeHtml(axisFullLabel)}
+              </span>
+            </div>
+
+            <!-- Slice Title & Subtitle -->
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100 tracking-tight leading-snug mb-2">
+              ${escapeHtml(slice.title)}
+            </h2>
+            <p class="text-sm text-ocean-muted leading-relaxed mb-5">
+              ${escapeHtml(slice.subtitle)}
+            </p>
+
+            <!-- First-Principles Axiom Highlight Box -->
+            <div class="axiom-card rounded-lg p-4 sm:p-5">
+              <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+                <span class="text-ocean-cyan font-semibold tracking-wider">AXIOM // FIRST PRINCIPLES</span>
+                <span class="text-ocean-cyan/60 hidden sm:inline">DETERMINISTIC</span>
+              </div>
+              <div class="text-base sm:text-[17px] font-semibold text-slate-100 leading-snug mb-2">
+                ${formatInline(slice.axiom)}
+              </div>
+              ${slice.axiomNote ? `
+                <div class="font-mono text-xs text-slate-300/90 leading-relaxed pt-2 border-t border-ocean-cyan/15">
+                  ${formatInline(slice.axiomNote)}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Collapsible / Expandable Full Analysis Body -->
+            <div class="${isExpanded ? 'block mt-4' : 'hidden'}">
+              ${renderStructuredMarkdown(slice.content)}
+            </div>
+
+            <!-- Expand / Collapse Toggle Bar (Visible in 00 // ALL mode) -->
+            ${activeAxis === '00' && !q ? `
+              <div class="mt-5 pt-4 border-t border-ocean-border/70 flex items-center justify-between font-mono text-xs">
+                <span class="text-ocean-muted text-[11px]">
+                  ${isExpanded ? 'SPECIMEN EXPANDED' : 'SPECIMEN COLLAPSED'}
+                </span>
+                <button
+                  type="button"
+                  data-toggle="${slice.sliceCode}"
+                  class="toggle-slice-btn px-3 py-1.5 rounded-md bg-ocean-bg border border-ocean-border text-ocean-cyan hover:border-ocean-cyan/60 transition-colors"
+                >
+                  ${isExpanded ? 'Collapse ▲' : 'Expand Full Slice ▼'}
+                </button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function bindEvents() {
+      // Axis Tab Switching
+      document.getElementById('axis-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.axis-btn');
+        if (!btn) return;
+        activeAxis = btn.dataset.axis;
+        renderAxisTabs();
+        renderFeed();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Expand / Collapse Toggle in Overview
+      document.getElementById('slices-feed').addEventListener('click', (e) => {
+        const btn = e.target.closest('.toggle-slice-btn');
+        if (!btn) return;
+        const code = btn.dataset.toggle;
+        expandedState[code] = !expandedState[code];
+        renderFeed();
+      });
+
+      // Desktop Search Input
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        clearBtn.classList.toggle('hidden', !searchQuery);
+        renderFeed();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderFeed();
+      });
+
+      // Mobile Search Toggle & Input
+      const mobileToggle = document.getElementById('mobile-search-toggle');
+      const mobileBar = document.getElementById('mobile-search-bar');
+      const mobileInput = document.getElementById('mobile-search-input');
+
+      mobileToggle.addEventListener('click', () => {
+        mobileBar.classList.toggle('hidden');
+        if (!mobileBar.classList.contains('hidden')) {
+          mobileInput.focus();
+        }
+      });
+
+      mobileInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderFeed();
+      });
+
+      // Top Reading Progress Indicator
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        document.getElementById('reading-progress').style.width = `${pct}%`;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initVerso);
+  </script>
+
+  <!-- =========================================================================
+       DATA CONFIG (EDIT HERE ONLY)
+       =========================================================================
+       Maintenance Notes:
+       1. Add a new primary axis: append { id: "05", name: "NEW DOMAIN" } to AXES.
+       2. Add a new slice under an existing axis: append an object to SLICES with
+          matching axisId (e.g., "01"), decimal sliceCode (e.g., "SLICE 01.02"),
+          and Markdown body inside backticks ``.
+       ========================================================================= -->
+  <script>
+    const AXES = [
+      { id: "01", name: "COGNITIVE GAMES" },
+      { id: "02", name: "CONTRACTS & BOUNDARIES" },
+      { id: "03", name: "LABOR & CYCLES" },
+      { id: "04", name: "HUMAN-AI" }
+    ];
+
+    const SLICES = [
+      {
+        axisId: "01",
+        sliceCode: "SLICE 01.01",
+        title: "Overthinking as a Negative-Reinforcement Loop",
+        subtitle: "Stripping away the conscientiousness illusion to examine why high-sensitivity analysts underperform coarse executors in open resource games",
+        axiom: "Exhaustion & Conscientiousness = Cost Signal ≠ Value Signal",
+        axiomNote: "Without new external facts, the 50th internal simulation of the same risk yields near-zero marginal information entropy.",
+        content: `
+## 01 // Zero-Gain Rumination & Thermal Dissipation
+
+From a thermodynamic and information-theoretic perspective, high-frequency mental simulation is not free. Sustaining multi-threaded risk modeling consumes real metabolic glucose, attentional bandwidth, and emotional tolerance. Yet the mind routinely misbooks **cognitive fatigue** as **productive output** on its internal ledger.
+
+- **Information Entropy Decay:** Without introducing new external samples, quotes, or empirical feedback, running the 2nd vs. the 50th simulation over the exact same static variables produces near-zero marginal information gain.
+- **Closed-System Friction:** Rumination beyond the evidence threshold merely rubs existing variables together inside a sealed container. System temperature rises (insomnia, anxiety, decision paralysis) with zero external displacement.
+- **The Conscientiousness Illusion:** Individuals conditioned by closed-rule academic testing equate "double-checking scratch paper" with higher scores. In open-ended payoff environments, no answer key awaits deduction—excessive erasure only forfeits the betting window.
+
+> Thinking often functions as immediate negative reinforcement against anxiety rather than an instrument for solving external problems. Feeling "ready" usually means the prefrontal cortex has simply fatigued into lower arousal.
+
+## 02 // Why Coarse Executors Out-Capture High-Sensitivity Analysts
+
+In non-stationary environments where payoffs follow \`R ≈ Commitments × Position Size × Edge × Feedback Velocity × Survival\`, high-sensitivity overthinkers systematically lose ground to coarse, high-cadence executors:
+
+| Game Dimension | High-Sensitivity Analyst | Coarse Executor | Long-Run Payoff Divergence |
+|---|---|---|---|
+| **Simulation vs. Sample Size** | High internal simulation density, minimal external trials (\`N → 1\`) | Minimal pre-simulation, rapid deployment of rough prototypes (\`N → 100\`) | Executors calibrate against reality; analysts fit models to imagination |
+| **Multiplier Sensitivity** | Micro-optimizes \`Edge\` while driving \`Commitments\` and \`Feedback Velocity\` toward zero | Sacrifices early \`Edge\` to maximize \`Commitments\` and \`Feedback Velocity\` | Any factor approaching zero collapses the entire product |
+| **Loss Visibility Bias** | Hyper-sensitive to small visible rejections; blind to silent opportunity decay | Absorbs frequent minor friction to stay exposed to fat-tailed upside | Analysts hedge away volatility and forfeit structural convexity |
+        `
+      }
+    ];
+  </script>
+</body>
+</html>
